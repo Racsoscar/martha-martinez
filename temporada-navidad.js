@@ -55,6 +55,17 @@
     ":root.navidad .foot{border-top:0;position:relative}",
     ":root.navidad .foot::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--xm-red) 0 10px,var(--xm-cream) 10px 20px)}",
 
+    /* Botón de música (apagado hasta que la persona lo active) */
+    ".xm-musica{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:15;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--surface,#fff);color:#B3263A;font:600 14px/1 var(--body,system-ui);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.16);transition:transform .2s cubic-bezier(.23,1,.32,1)}",
+    ".xm-musica:active{transform:scale(.96)}",
+    ".xm-musica:focus-visible{outline:3px solid #C9A24D;outline-offset:3px}",
+    ".xm-musica svg{width:20px;height:20px;flex:none}",
+    ".xm-musica .ond{display:none}",
+    ".xm-musica[aria-pressed=true]{background:#B3263A;color:#fff}",
+    ".xm-musica[aria-pressed=true] .ond{display:inline}",
+    "@media (max-width:600px){.xm-musica{width:44px;padding:0;justify-content:center}.xm-musica span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}",
+    "@media print{.xm-musica{display:none}}",
+
     "@media (prefers-reduced-motion:reduce){.xm-guirnalda i{animation:none}.xm-nieve{display:none}}"
   ].join("\n");
   var st = document.createElement("style");
@@ -112,6 +123,38 @@
         hero.insertBefore(n, hero.firstChild);
       }
     }
+
+
+    // Música de ambientación: vals original "vals-navidad.mp3", apagada hasta que la persona la active
+    var audio = document.createElement("audio");
+    audio.className = "xm-audio"; audio.src = "audio/vals-navidad.mp3"; audio.loop = true; audio.preload = "none";
+    var boton = document.createElement("button");
+    boton.type = "button"; boton.className = "xm-musica"; boton.setAttribute("aria-pressed", "false");
+    boton.setAttribute("aria-label", "Música navideña");
+    boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 17.5a3 3 0 1 1-2-2.83V5.6l11-2.1v11a3 3 0 1 1-2-2.83V6.9l-7 1.34z"/><path class="ond" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M20.5 9.5c1 1.4 1 3.6 0 5"/></svg><span>Música navideña</span>';
+    var fade;
+    function volumen(hacia, luego){
+      clearInterval(fade);
+      fade = setInterval(function(){
+        var v = audio.volume + (hacia > audio.volume ? .03 : -.05);
+        if ((hacia > audio.volume && v >= hacia) || (hacia <= audio.volume && v <= hacia)) { v = hacia; clearInterval(fade); luego && luego(); }
+        audio.volume = Math.max(0, Math.min(1, v));
+      }, 60);
+    }
+    boton.addEventListener("click", function(){
+      if (boton.getAttribute("aria-pressed") === "true") {
+        boton.setAttribute("aria-pressed", "false");
+        volumen(0, function(){ audio.pause(); });
+      } else {
+        boton.setAttribute("aria-pressed", "true");
+        audio.volume = 0;
+        var r = audio.play();
+        if (r && r.catch) r.catch(function(){ boton.setAttribute("aria-pressed", "false"); });
+        volumen(.35);
+      }
+    });
+    document.body.appendChild(audio);
+    document.body.appendChild(boton);
 
     // Cierre del sitio principal con mensaje de regalo
     var cierre = document.querySelector(".closing .box h2");

@@ -139,3 +139,30 @@ def test_boton_whatsapp(navegador, pagina, palabra):
     assert palabra in parse_qs(u.query)["text"][0]
     assert a.get_attribute("target") == "_blank" and "noopener" in a.get_attribute("rel")
     pg.close()
+
+
+@pytest.mark.parametrize("pagina", ["empresas.html", "index.html"])
+def test_boton_musica_navidena(navegador, pagina):
+    pg = navegador.new_page()
+    pg.add_init_script("HTMLMediaElement.prototype.play=function(){this._sonando=true;return Promise.resolve()};"
+                       "HTMLMediaElement.prototype.pause=function(){this._sonando=false};")
+    pg.route("**/script.google.com/**", lambda r: r.abort())
+    pg.goto((RAIZ / pagina).as_uri() + "?navidad=1")
+    b = pg.locator("button.xm-musica")
+    assert b.count() == 1 and b.get_attribute("aria-pressed") == "false"
+    assert pg.evaluate("document.querySelector('audio.xm-audio').getAttribute('src')").endswith("audio/vals-navidad.mp3")
+    assert pg.evaluate("document.querySelector('audio.xm-audio').preload") == "none"
+    b.click()
+    assert b.get_attribute("aria-pressed") == "true"
+    assert pg.evaluate("document.querySelector('audio.xm-audio')._sonando") is True
+    b.click()
+    assert b.get_attribute("aria-pressed") == "false"
+    pg.close()
+
+
+def test_sin_musica_fuera_de_temporada(navegador):
+    pg = navegador.new_page()
+    pg.route("**/script.google.com/**", lambda r: r.abort())
+    pg.goto((RAIZ / "empresas.html").as_uri() + "?navidad=0")
+    assert pg.locator("button.xm-musica").count() == 0
+    pg.close()
