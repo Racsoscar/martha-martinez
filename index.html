@@ -412,6 +412,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .foot .mark img{height:84px}
 /* Datos personales (Ley 1581 de 2012) */
 .foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
+.autoria{margin-left:auto;opacity:.85}
+@media (max-width:600px){.autoria{margin-left:0;flex-basis:100%}}
 .linkbtn{all:unset;cursor:pointer;color:var(--olive);text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .linkbtn:focus-visible{outline:2px solid var(--olive);outline-offset:2px;border-radius:2px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;line-height:1.45;color:var(--ink)}
@@ -515,6 +517,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <div class="foot-legal">
       <span>Martha Martínez · RUT 51704259-8</span>
       <button type="button" class="linkbtn" data-politica>Política de tratamiento de datos personales</button>
+      <span class="autoria">Diseño y desarrollo web: Oscar Oviedo</span>
     </div>
   </footer>
 </div>
