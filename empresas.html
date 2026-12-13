@@ -326,7 +326,7 @@ form{background:var(--surface);border:1.5px solid var(--line);border-radius:22px
 </dialog>
 
 <script>
-/* Mismo script de Apps Script que usa el catálogo: las cotizaciones llegan a los mismos correos y a la misma hoja */
+/* Mismo script de Apps Script que usa el catálogo: las cotizaciones llegan a los mismos correos, en la pestaña "Cotizaciones" */
 const API="https://script.google.com/macros/s/AKfycbz7e8npRP8YPEHgXITbtX5Suzk66WnTLpjL0C3aN6HgnPp-R38jw2FIrDaqz1NHpLst/exec";
 const POLITICA_VERSION="13-dic-2026";
 const $=s=>document.querySelector(s);
@@ -358,12 +358,9 @@ f.addEventListener("submit",async e=>{
   const v=id=>$(id).value.trim();
   const d={empresa:v("#cEmpresa"),nit:v("#cNit"),nombre:v("#cNombre"),cargo:v("#cCargo"),telefono:v("#cTelefono"),correo:v("#cCorreo"),
     prendas:v("#cPrendas"),cantidad:v("#cCantidad"),logo:v("#cLogo"),fecha:v("#cFecha"),notasCliente:v("#cNotas")};
-  // El correo del script muestra las notas; ahí va el resumen completo por si no muestra los campos nuevos
-  const resumen=["COTIZACIÓN EMPRESA",`Empresa: ${d.empresa}${d.nit?` (NIT ${d.nit})`:""}`,`Contacto: ${d.nombre}${d.cargo?`, ${d.cargo}`:""}`,
-    `Prendas: ${d.prendas}`,`Cantidad: ${d.cantidad}`,`Logo: ${d.logo}`,d.fecha?`Fecha deseada: ${d.fecha}`:"",d.notasCliente?`Notas: ${d.notasCliente}`:""].filter(Boolean).join(" · ");
-  const pedido={accion:"pedido",referencia:"COTIZACION-EMPRESA",tipo:"Cotización empresa",talla:"Varias",color:"Por definir",
-    empresa:d.empresa,nit:d.nit,nombre:d.nombre,cargo:d.cargo,telefono:d.telefono,correo:d.correo,prendas:d.prendas,cantidad:d.cantidad,
-    logo:d.logo,fecha:d.fecha,notas:resumen,
+  // El script guarda la cotización en su propia pestaña "Cotizaciones" (COT-001…) y avisa por correo
+  const pedido={accion:"cotizacion",empresa:d.empresa,nit:d.nit,nombre:d.nombre,cargo:d.cargo,telefono:d.telefono,correo:d.correo,
+    prendas:d.prendas,cantidad:d.cantidad,logo:d.logo,fecha:d.fecha,notas:d.notasCliente,
     autorizacionDatos:`Sí, ${new Date().toLocaleString("es-CO",{timeZone:"America/Bogota"})}, política del ${POLITICA_VERSION}`};
 
   btn.disabled=true; btn.textContent="Enviando…";

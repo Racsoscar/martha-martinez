@@ -772,8 +772,7 @@ const esEstampado=p=>/^estampad/i.test(p.categoria.trim());
 function separar(lista){
   const e=lista.find(esEstampado);
   ESTAMPADO=e&&e.disponible!=="Agotado"?{precio:e.precio,disenos:e.fotos.length>1?e.fotos.slice(1):e.fotos}:null;
-  // COTIZACION-EMPRESA es la fila que recibe las cotizaciones de /empresas: no es una prenda
-  PRODUCTOS=lista.filter(p=>!esEstampado(p)&&p.ref!=="COTIZACION-EMPRESA");
+  PRODUCTOS=lista.filter(p=>!esEstampado(p));
 }
 const torso=z=>`<svg viewBox="0 0 44 48" aria-hidden="true"><path class="t" d="M14 4 L18 2 Q22 7 26 2 L30 4 L42 13 L37 20 L33 17 L33 46 L11 46 L11 17 L7 20 L2 13 Z"/>${z}</svg>`;
 // "Pecho izquierdo" es el lado izquierdo de quien la usa: visto de frente queda a la derecha del dibujo

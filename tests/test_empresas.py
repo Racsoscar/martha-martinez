@@ -23,7 +23,7 @@ def abrir(navegador, respuesta=None, ancho=1280):
         if route.request.method == "POST":
             envios.append(json.loads(route.request.post_data))
             route.fulfill(status=200, content_type="application/json",
-                          body=json.dumps(respuesta or {"ok": True, "numero": 7}))
+                          body=json.dumps(respuesta or {"ok": True, "numero": "COT-001"}))
         else:
             route.fulfill(status=200, content_type="application/json", body="{}")
 
@@ -38,6 +38,7 @@ def llenar(pg):
     pg.fill("#cTelefono", "3001234567")
     pg.fill("#cPrendas", "Chaquetas de drill con logo")
     pg.fill("#cCantidad", "40")
+    pg.fill("#cNotas", "Entrega en obra")
     pg.check("#cDatos")
 
 
@@ -56,11 +57,13 @@ def test_envia_payload(navegador):
     llenar(pg)
     pg.click("#cEnviar")
     pg.wait_for_selector("#ok:not([hidden])", timeout=3000)
+    assert "COT-001" in pg.inner_text("#okNum")
     assert len(envios) == 1
     d = envios[0]
-    assert d["accion"] == "pedido"
-    assert d["referencia"] == "COTIZACION-EMPRESA"
-    assert d["tipo"] == "Cotización empresa"
+    assert d["accion"] == "cotizacion"
+    assert "referencia" not in d and "talla" not in d
+    assert d["prendas"] == "Chaquetas de drill con logo"
+    assert d["notas"] == "Entrega en obra"
     assert d["empresa"] == "Constructora Prueba SAS"
     assert d["nombre"] == "Ana Pérez" and d["telefono"] == "3001234567"
     assert d["cantidad"] == "40"
@@ -92,18 +95,3 @@ def test_enlace_desde_inicio(navegador):
     assert pg.locator('footer.foot a[href="empresas"]').count() == 1
     pg.close()
 
-
-def test_inicio_oculta_referencia_de_cotizacion(navegador):
-    prenda = {"referencia": "CH-001", "nombre": "Chaqueta Real", "categoria": "Chaquetas", "precio": 100000,
-              "materiales": "Drill", "tallas": "S,M", "colores": "Negro:#000000", "estilo": "chamarra",
-              "fotos": "", "disponible": "Bajo pedido", "descripcion": "", "actualizado": "2026-12-01"}
-    cot = dict(prenda, referencia="COTIZACION-EMPRESA", nombre="Cotización de dotación (empresa)",
-               categoria="Empresas", precio=0, tallas="Varias")
-    pg = navegador.new_page()
-    pg.route("**/script.google.com/**", lambda r: r.fulfill(
-        status=200, content_type="application/json", body=json.dumps({"ok": True, "prendas": [prenda, cot]})))
-    pg.goto(INICIO)
-    pg.wait_for_selector("text=Chaqueta Real", timeout=5000)
-    assert pg.locator("#grid").inner_text().count("Cotización de dotación") == 0
-    assert "Empresas" not in pg.locator("#chips").inner_text()
-    pg.close()
