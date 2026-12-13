@@ -23,5 +23,6 @@ Para actualizar el diseño, edita `index.html` y sube el cambio a la rama `main`
 
 - Micrositio en `empresas.html` (se ve en `/empresas`).
 - La solicitud de cotización se envía al mismo Apps Script que los pedidos (`accion: "pedido"`, `referencia: "COTIZACION-EMPRESA"`, `tipo: "Cotización empresa"`), así llega a los mismos correos y a la hoja "Pedidos". El resumen completo va en `notas`.
+- Para que el script acepte la cotización, la hoja "Catálogo" tiene una fila con referencia `COTIZACION-EMPRESA` (visible = TRUE). El sitio la oculta de la colección. **No borrar esa fila.**
 - La sección "Trabajos realizados" está en "Próximamente" hasta tener fotos de Martha.
 - Pruebas: `python3 -m pytest tests -q` (requiere Playwright).
