@@ -346,7 +346,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .btn-line{color:var(--olive);padding-left:4px;padding-right:4px;border-radius:0;background:transparent}
 .btn svg{transition:transform .25s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.btn:hover svg{transform:translateX(4px)}}
-.nav .btn{padding:10px 18px;font-size:14px}
+.nav .btn{padding:10px 18px;font-size:14px;white-space:nowrap}
+@media (max-width:420px){.nav .btn{padding:10px 14px}.ig-nav{width:36px}}
 @media (max-width:820px){.links{display:none}.nav .wrap{gap:12px}.navfav{margin-left:auto}}
 
 /* Portada */
@@ -411,6 +412,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .foot{border-top:1.5px dashed var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 .foot .mark img{height:84px}
 /* Datos personales (Ley 1581 de 2012) */
+.ig-nav{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink);transition:background-color .2s}
+.ig-nav svg{width:22px;height:22px}
+.ig-nav:hover{background:var(--tile)}
+.ig-foot{display:inline-flex;align-items:center;gap:10px;color:var(--olive);text-decoration:none;font-size:15px}
+.ig-foot svg{width:26px;height:26px;flex:none}
+.ig-foot b{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
 .autoria{margin-left:auto;opacity:.85}
 @media (max-width:600px){.autoria{margin-left:0;flex-basis:100%}}
@@ -447,6 +454,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="mark" href="#inicio"><img class="on-light" src="img/logo-color.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"><img class="on-dark" src="img/logo-claro.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"></a>
     <div class="links"><a href="#coleccion">Colección</a><a href="#taller">El taller</a><a href="#pedir">Cómo pedir</a><a href="empresas">Empresas</a></div>
     <button class="navfav" id="navFav" type="button" aria-label="Ver favoritas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" stroke-linejoin="round"/></svg><span class="tnum" id="navFavN">0</span></button>
+    <a class="ig-nav" href="https://www.instagram.com/marthamartinez_creaciones/" target="_blank" rel="noopener" aria-label="Instagram de Martha Martínez (se abre en otra pestaña)" title="Síguenos en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
     <a class="btn btn-dark" href="#coleccion">Ver colección</a>
   </div>
 </nav>
@@ -514,6 +522,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
   <footer class="foot">
     <a class="mark" href="#inicio"><img class="on-light" src="img/logo-color.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"><img class="on-dark" src="img/logo-claro.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"></a>
     <span>Diseños y Creaciones Martha Martínez. Confección bajo pedido en Bogotá, Colombia.</span>
+    <a class="ig-foot" href="https://www.instagram.com/marthamartinez_creaciones/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg><span>Síguenos en Instagram <b>@marthamartinez_creaciones</b></span></a>
     <div class="foot-legal">
       <span>Martha Martínez · RUT 51704259-8</span>
       <button type="button" class="linkbtn" data-politica>Política de tratamiento de datos personales</button>

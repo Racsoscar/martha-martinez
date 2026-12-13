@@ -107,3 +107,20 @@ def test_saludo_navideno_aparece(navegador, pagina):
     pg.click(".xmas-x")
     pg.wait_for_selector("#xmas", state="detached", timeout=3000)
     pg.close()
+
+
+IG = "https://www.instagram.com/marthamartinez_creaciones/"
+
+
+@pytest.mark.parametrize("pagina", ["empresas.html", "index.html"])
+def test_enlaces_a_instagram(navegador, pagina):
+    pg = navegador.new_page(viewport={"width": 390, "height": 844})
+    pg.route("**/script.google.com/**", lambda r: r.abort())
+    pg.goto((RAIZ / pagina).as_uri())
+    for zona in ["nav", "footer"]:
+        a = pg.locator(f'{zona} a[href="{IG}"]')
+        assert a.count() == 1, zona
+        assert a.get_attribute("target") == "_blank" and "noopener" in a.get_attribute("rel")
+    assert pg.locator(f'nav a[href="{IG}"]').is_visible()  # también en celular
+    assert "@marthamartinez_creaciones" in pg.inner_text("footer")
+    pg.close()
