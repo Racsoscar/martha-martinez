@@ -18,3 +18,10 @@ Para actualizar el diseño, edita `index.html` y sube el cambio a la rama `main`
 - Si la fila está como **Agotado**, la opción de estampado desaparece de todas las prendas.
 - Lugares disponibles: pecho izquierdo rectangular (3 × 5 cm), pecho izquierdo cuadrado (4 × 4 cm) y centro del torso (4 × 12 cm).
 - El estampado elegido llega en el pedido al inicio de las notas (diseño, lugar y total) y también en los campos `estampado`, `estampadoLugar`, `estampadoPrecio` y `total`.
+
+## Dotaciones para empresas
+
+- Micrositio en `empresas.html` (se ve en `/empresas`).
+- La solicitud de cotización se envía al mismo Apps Script que los pedidos (`accion: "pedido"`, `referencia: "COTIZACION-EMPRESA"`, `tipo: "Cotización empresa"`), así llega a los mismos correos y a la hoja "Pedidos". El resumen completo va en `notas`.
+- La sección "Trabajos realizados" está en "Próximamente" hasta tener fotos de Martha.
+- Pruebas: `python3 -m pytest tests -q` (requiere Playwright).

@@ -10,3 +10,5 @@
   X-Robots-Tag: noindex
 /README.md
   X-Robots-Tag: noindex
+/tests/*
+  X-Robots-Tag: noindex
