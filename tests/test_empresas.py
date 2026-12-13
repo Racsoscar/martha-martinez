@@ -124,3 +124,18 @@ def test_enlaces_a_instagram(navegador, pagina):
     assert pg.locator(f'nav a[href="{IG}"]').is_visible()  # también en celular
     assert "@marthamartinez_creaciones" in pg.inner_text("footer")
     pg.close()
+
+
+@pytest.mark.parametrize("pagina,palabra", [("empresas.html", "cotizar"), ("index.html", "catálogo")])
+def test_boton_whatsapp(navegador, pagina, palabra):
+    from urllib.parse import urlparse, parse_qs
+    pg = navegador.new_page(viewport={"width": 390, "height": 844})
+    pg.route("**/script.google.com/**", lambda r: r.abort())
+    pg.goto((RAIZ / pagina).as_uri())
+    a = pg.locator("a.wa-flotante")
+    assert a.count() == 1 and a.is_visible()
+    u = urlparse(a.get_attribute("href"))
+    assert u.netloc == "wa.me" and u.path == "/573112113538"
+    assert palabra in parse_qs(u.query)["text"][0]
+    assert a.get_attribute("target") == "_blank" and "noopener" in a.get_attribute("rel")
+    pg.close()
