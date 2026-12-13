@@ -526,7 +526,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <dialog class="politica" id="politica" aria-labelledby="polT">
   <div class="pol-in">
     <h2 id="polT">Política de tratamiento de datos personales</h2>
-    <p class="pol-meta">Vigente desde el 26 de noviembre de 2026</p>
+    <p class="pol-meta">Vigente desde el 26 de noviembre de 2026 · actualizada el 13 de diciembre de 2026 (cotizaciones para empresas)</p>
 
     <h3>1. Responsable del tratamiento</h3>
     <p>Martha Martínez, Diseños y Creaciones Martha Martínez, identificada con RUT 51704259-8, con taller en Bogotá, Colombia.</p>
@@ -544,6 +544,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
       <li>Confeccionar la prenda, coordinar el pago y la entrega.</li>
       <li>Atender cambios, arreglos o garantías de esa compra.</li>
     </ul>
+    <p>Si pides una <strong>cotización de dotación para tu empresa</strong>, usamos el nombre de la empresa, tu nombre, cargo, teléfono y correo únicamente para preparar y enviarte la cotización y, si la aceptas, gestionar ese pedido.</p>
     <p>No vendemos ni compartimos tus datos con terceros y no los usamos para publicidad. Se guardan en servicios de Google (hoja de cálculo y correo) con acceso restringido al taller.</p>
 
     <h3>5. Tus derechos</h3>
@@ -933,7 +934,7 @@ function actualizarResumen(){
 function limpiarErrores(){["fNombre","fTel"].forEach(id=>{$("#"+id).removeAttribute("aria-invalid");});$("#eNombre").textContent="";$("#eTel").textContent="";$("#pDatosBox").classList.remove("need");$("#eDatos").textContent="";}
 
 /* Política de datos personales */
-const POLITICA_VERSION="26-nov-2026";
+const POLITICA_VERSION="13-dic-2026";
 const POL=$("#politica");
 document.addEventListener("click",e=>{if(e.target.closest("[data-politica]")){e.preventDefault();POL.showModal();POL.querySelector(".pol-in").scrollTop=0;}});
 $("#polCerrar").addEventListener("click",()=>POL.close());

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dotaciones para empresas | Martha Martínez</title>
+<meta name="description" content="Dotaciones confeccionadas a mano en Bogotá para empresas constructoras y su personal: chaquetas y chamarras de trabajo con el logo de tu empresa.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://martha-martinez-disenos.pages.dev/empresas">
+<meta name="theme-color" content="#FBF9F8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dotaciones para empresas | Martha Martínez">
+<meta property="og:description" content="Chaquetas y chamarras de trabajo confeccionadas a mano para tu equipo, con el logo de tu empresa.">
+<meta property="og:image" content="https://martha-martinez-disenos.pages.dev/og.jpg">
+<meta property="og:url" content="https://martha-martinez-disenos.pages.dev/empresas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/BigShouldersDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url("fonts/BigShouldersDisplay.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/HankenGrotesk.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#FBF9F8; --surface:#FFFFFF; --ink:#2E1A28; --muted:#7A6873; --olive:#400C32; --on-olive:#FFFFFF;
+  --accent:#400C32; --deep:#EFE6E9; --line:#EBE1E5; --tile:#F4EFF1; --err:#A63D2F; --sage:#9EBBB6; --peach:#E2C0B2;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1); --nav-h:80px;
+  box-sizing:border-box; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1A1418; --surface:#241C21; --ink:#F2E9EE; --muted:#BCA9B5; --olive:#E7C4D7; --on-olive:#2A1424;
+    --accent:#E7C4D7; --deep:#2B2128; --line:#3B2F36; --tile:#2B2128; --err:#EA8C7E; --sage:#7FA39D; --peach:#C99D8C; color-scheme:dark}
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--olive);color:var(--on-olive)}
+img,svg{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Menú */
+.nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.mark{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
+.mark img{height:68px;width:auto}
+.mark .on-dark{display:none}
+@media (prefers-color-scheme:dark){.mark .on-light{display:none}.mark .on-dark{display:block}}
+.tag{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-left:1.5px solid var(--line);padding-left:14px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease-out),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--olive);color:var(--on-olive)}
+.btn-line{color:var(--olive);background:transparent;padding-left:4px;padding-right:4px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media (max-width:820px){.links{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:560px){.mark img{height:52px}.tag{display:none}}
+
+/* Portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px 0 88px}
+.kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,6vw,86px);line-height:.9;letter-spacing:-.01em;margin:0;color:var(--olive);text-wrap:balance}
+.hero h1 span{font-weight:400;display:block}
+.lead{font-size:18px;color:var(--muted);max-width:40ch;margin:22px 0 30px;text-wrap:pretty}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ficha{background:var(--deep);border-radius:24px;padding:30px clamp(22px,3vw,36px);position:relative;overflow:hidden}
+.ficha::after{content:"";position:absolute;inset:auto -40px -40px auto;width:160px;height:160px;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--olive) 30%,transparent)}
+.ficha h2{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px;color:var(--olive)}
+.ficha dl{margin:0;display:grid;gap:0}
+.ficha div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1.5px dashed color-mix(in oklab,var(--olive) 18%,transparent)}
+.ficha dt{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:2px}
+.ficha dd{margin:0;font-weight:500}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 64px}}
+
+/* Secciones */
+section{scroll-margin-top:var(--nav-h)}
+.sec{padding:88px 0}
+.sec-title{font-family:var(--display);font-weight:800;font-size:clamp(38px,5vw,62px);line-height:.95;color:var(--olive);margin:0 0 10px}
+.sec-sub{color:var(--muted);margin:0 0 36px;max-width:56ch;font-size:17px;text-wrap:pretty}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.cards li{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px}
+.cards .n{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:color-mix(in oklab,var(--olive) 35%,var(--bg))}
+.cards h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;margin:14px 0 10px;color:var(--olive)}
+.cards p{margin:0;color:var(--muted);text-wrap:pretty}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.band{background:var(--deep)}
+.pronto{border:1.5px dashed color-mix(in oklab,var(--olive) 35%,transparent);border-radius:22px;padding:48px clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pronto span{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(135deg,var(--tile) 0 14px,transparent 14px 28px);border:1px solid var(--line)}
+.pronto p{grid-column:1/-1;margin:8px 0 0;color:var(--muted);font-size:17px}
+.pronto b{color:var(--olive)}
+@media (max-width:600px){.pronto{grid-template-columns:1fr 1fr}.pronto span:nth-child(3){display:none}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:p}
+.steps li{display:grid;grid-template-columns:70px 180px 1fr;gap:24px;align-items:baseline;padding:26px 0;border-top:1.5px dashed var(--line)}
+.steps li:last-child{border-bottom:1.5px dashed var(--line)}
+.steps li::before{counter-increment:p;content:"0" counter(p);font-family:var(--display);font-weight:800;font-size:22px;color:var(--muted)}
+.steps h3{margin:0;font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:var(--olive)}
+.steps p{margin:0;color:var(--muted);font-size:17px;text-wrap:pretty}
+@media (max-width:720px){.steps li{grid-template-columns:44px 1fr;gap:6px 14px}.steps p{grid-column:2}}
+
+/* Formulario */
+.cotizar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.cotizar .side{position:sticky;top:calc(var(--nav-h) + 28px)}
+.cotizar .side p{color:var(--muted);font-size:17px;max-width:36ch}
+@media (max-width:860px){.cotizar{grid-template-columns:1fr;gap:20px}.cotizar .side{position:static}}
+form{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.field{margin-top:14px;min-width:0}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field label i{font-style:normal;color:var(--muted);font-weight:400}
+.field input,.field textarea,.field select{display:block;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .2s var(--ease-out)}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--olive)}
+[aria-invalid="true"]{border-color:var(--err)!important}
+.field small{display:block;font-size:13px;color:var(--err);margin-top:5px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:14px;border-radius:12px;background:var(--tile);font-size:14px}
+.check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--olive)}
+.check.need{outline:1.5px solid var(--err)}
+.linkbtn{all:unset;cursor:pointer;color:var(--olive);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.enviar{margin-top:20px;width:100%;justify-content:center;padding:15px 22px;font-size:16px}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0;min-height:1.2em}
+.note.err{color:var(--err)}
+.ok{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.ok h3{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;margin:0 0 10px;color:var(--olive)}
+.ok p{color:var(--muted);margin:0 0 8px}
+
+/* Pie */
+.foot{border-top:1.5px dashed var(--line);margin-top:40px;padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px}
+.foot .mark img{height:84px}
+.foot-legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
+.foot-legal a{color:var(--olive)}
+.autoria{margin-left:auto;opacity:.85}
+@media (max-width:600px){.autoria{margin-left:0;flex-basis:100%}}
+
+/* Política */
+.politica{width:min(680px,calc(100% - 24px));max-height:min(86vh,900px);padding:0;border:0;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.politica::backdrop{background:rgba(18,24,20,.6)}
+.politica .pol-in{padding:26px 24px 8px;overflow:auto;max-height:calc(min(86vh,900px) - 74px)}
+.politica h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;margin:0 0 4px;color:var(--olive)}
+.politica h3{font-size:15px;margin:20px 0 6px}
+.politica p,.politica li{font-size:14px;line-height:1.55;margin:0 0 8px;text-wrap:pretty}
+.politica ul{padding-left:20px;margin:0 0 8px}
+.politica .pol-meta{color:var(--muted);font-size:13px;margin-bottom:6px}
+.politica .pol-pie{display:flex;justify-content:flex-end;padding:14px 24px 18px;border-top:1px dashed var(--line)}
+.politica .pol-pie button{border:0;border-radius:10px;padding:11px 20px;background:var(--olive);color:var(--on-olive);font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="mark" href="./" title="Volver a la colección"><img class="on-light" src="img/logo-color.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"><img class="on-dark" src="img/logo-claro.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"></a>
+    <span class="tag">Empresas</span>
+    <div class="links"><a href="#servicio">Qué hacemos</a><a href="#trabajos">Trabajos</a><a href="#proceso">Cómo trabajamos</a><a href="./">Colección</a></div>
+    <a class="btn btn-dark" href="#cotizar">Pedir cotización</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <header class="hero" id="inicio">
+    <div>
+      <p class="kicker">Dotaciones para empresas</p>
+      <h1>Dotaciones para tu equipo, <span>confeccionadas a mano.</span></h1>
+      <p class="lead">Chaquetas y chamarras de trabajo para empresas constructoras y su personal, hechas en nuestro taller de Bogotá con el logo de tu empresa.</p>
+      <div class="acts">
+        <a class="btn btn-dark" href="#cotizar">Pedir cotización <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="#proceso">Cómo trabajamos</a>
+      </div>
+    </div>
+    <aside class="ficha" aria-labelledby="fichaT">
+      <h2 id="fichaT">Ficha de dotación</h2>
+      <dl>
+        <div><dt>Para</dt><dd>Empresas constructoras y su personal</dd></div>
+        <div><dt>Prendas</dt><dd>Chaquetas y chamarras de trabajo</dd></div>
+        <div><dt>Telas</dt><dd>Drill de algodón y gabardina</dd></div>
+        <div><dt>Marca</dt><dd>Logo de la empresa bordado o estampado</dd></div>
+        <div><dt>Tallas</dt><dd>La de cada persona del equipo</dd></div>
+        <div><dt>Taller</dt><dd>Confección a mano en Bogotá</dd></div>
+      </dl>
+    </aside>
+  </header>
+</div>
+
+<section class="sec" id="servicio" aria-labelledby="servT">
+  <div class="wrap">
+    <h2 class="sec-title" id="servT">Qué hacemos</h2>
+    <p class="sec-sub">Ya hemos confeccionado dotaciones para empresas constructoras. Cada prenda se corta y se cose en el taller, con la misma dedicación que nuestra colección.</p>
+    <ul class="cards">
+      <li><span class="n" aria-hidden="true">01</span><h3>Chaquetas y chamarras de trabajo</h3><p>En drill de algodón o gabardina, con broches metálicos al frente y en los bolsillos.</p></li>
+      <li><span class="n" aria-hidden="true">02</span><h3>Con el logo de tu empresa</h3><p>Bordado o estampado, en el lugar de la prenda que definamos contigo.</p></li>
+      <li><span class="n" aria-hidden="true">03</span><h3>Tallas para todo el equipo</h3><p>Nos envías la lista de tallas y cada persona recibe la suya, sin talla única.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec band" id="trabajos" aria-labelledby="trabT">
+  <div class="wrap">
+    <h2 class="sec-title" id="trabT">Trabajos realizados</h2>
+    <p class="sec-sub">Dotaciones que hemos hecho para empresas constructoras.</p>
+    <div class="pronto" role="note">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      <p><b>Próximamente.</b> Muy pronto verás aquí fotos de las dotaciones que hemos entregado.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proceso" aria-labelledby="procT">
+  <div class="wrap">
+    <h2 class="sec-title" id="procT">Cómo trabajamos</h2>
+    <p class="sec-sub">Un proceso corto y claro, de la cotización a la entrega.</p>
+    <ol class="steps">
+      <li><h3>Cotizas</h3><p>Cuéntanos qué prendas necesitas, cuántas y si llevan logo. Te respondemos con la cotización.</p></li>
+      <li><h3>Muestra</h3><p>Antes de producir revisamos contigo una muestra: tela, color, logo y tallas.</p></li>
+      <li><h3>Producción y entrega</h3><p>Confeccionamos la dotación completa y coordinamos contigo la fecha de entrega.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="cotizar" aria-labelledby="cotT">
+  <div class="wrap cotizar">
+    <div class="side">
+      <h2 class="sec-title" id="cotT">Pide tu cotización</h2>
+      <p>Llena los datos y la solicitud llega directo al taller. Te contactamos para afinar los detalles.</p>
+    </div>
+    <div>
+      <form id="cotizar-form" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="cEmpresa">Empresa</label><input id="cEmpresa" name="empresa" autocomplete="organization" required aria-describedby="eEmpresa"><small id="eEmpresa"></small></div>
+          <div class="field"><label for="cNit">NIT <i>(opcional)</i></label><input id="cNit" name="nit" inputmode="numeric"></div>
+          <div class="field"><label for="cNombre">Nombre de contacto</label><input id="cNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small id="eNombre"></small></div>
+          <div class="field"><label for="cCargo">Cargo <i>(opcional)</i></label><input id="cCargo" name="cargo" autocomplete="organization-title"></div>
+          <div class="field"><label for="cTelefono">Teléfono o WhatsApp</label><input id="cTelefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="eTel"><small id="eTel"></small></div>
+          <div class="field"><label for="cCorreo">Correo <i>(opcional)</i></label><input id="cCorreo" name="correo" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="cPrendas">¿Qué prendas necesitas?</label><textarea id="cPrendas" name="prendas" required aria-describedby="ePrendas" placeholder="Ej.: chaquetas de drill azul con bolsillos"></textarea><small id="ePrendas"></small></div>
+        <div class="grid2">
+          <div class="field"><label for="cCantidad">Cantidad aproximada</label><input id="cCantidad" name="cantidad" inputmode="numeric" required aria-describedby="eCantidad" placeholder="Ej.: 40"><small id="eCantidad"></small></div>
+          <div class="field"><label for="cLogo">¿Lleva logo?</label><select id="cLogo" name="logo"><option>Por definir</option><option>Sí, bordado</option><option>Sí, estampado</option><option>No</option></select></div>
+          <div class="field"><label for="cFecha">Fecha deseada <i>(opcional)</i></label><input id="cFecha" name="fecha" type="date"></div>
+        </div>
+        <div class="field"><label for="cNotas">Notas <i>(opcional)</i></label><textarea id="cNotas" name="notas" placeholder="Colores, lista de tallas, lugar de entrega…"></textarea></div>
+        <div class="check" id="cDatosBox">
+          <input type="checkbox" id="cDatos" name="datos" aria-describedby="eDatos">
+          <label for="cDatos">Autorizo a Martha Martínez (RUT 51704259-8) a usar estos datos únicamente para preparar y enviar la cotización y, si la acepto, gestionar el pedido, según la <button type="button" class="linkbtn" data-politica>Política de tratamiento de datos personales</button> y la Ley 1581 de 2012.</label>
+        </div>
+        <p class="note err" id="eDatos"></p>
+        <button class="btn btn-dark enviar" id="cEnviar" type="submit">Enviar solicitud</button>
+        <p class="note" id="msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="ok" id="ok" hidden tabindex="-1">
+        <h3>¡Solicitud recibida!</h3>
+        <p id="okNum">Gracias. Tu solicitud llegó al taller.</p>
+        <p>Te contactaremos pronto para revisar los detalles y enviarte la cotización.</p>
+        <a class="btn btn-line" href="./">Ver la colección</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer class="foot">
+    <a class="mark" href="./"><img class="on-light" src="img/logo-color.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"><img class="on-dark" src="img/logo-claro.png" alt="Martha Martínez, Diseños y Creaciones" width="150" height="68"></a>
+    <span>Diseños y Creaciones Martha Martínez. Dotaciones y confección bajo pedido en Bogotá, Colombia.</span>
+    <div class="foot-legal">
+      <span>Martha Martínez · RUT 51704259-8</span>
+      <button type="button" class="linkbtn" data-politica>Política de tratamiento de datos personales</button>
+      <a href="./">Colección</a>
+      <span class="autoria">Diseño y desarrollo web: Oscar Oviedo</span>
+    </div>
+  </footer>
+</div>
+
+<dialog class="politica" id="politica" aria-labelledby="polT">
+  <div class="pol-in">
+    <h2 id="polT">Política de tratamiento de datos personales</h2>
+    <p class="pol-meta">Vigente desde el 26 de noviembre de 2026 · actualizada el 13 de diciembre de 2026 (cotizaciones para empresas)</p>
+
+    <h3>1. Responsable del tratamiento</h3>
+    <p>Martha Martínez, Diseños y Creaciones Martha Martínez, identificada con RUT 51704259-8, con taller en Bogotá, Colombia.</p>
+
+    <h3>2. Marco legal</h3>
+    <p>Esta política se rige por el artículo 15 de la Constitución Política, la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y las demás normas que los modifiquen o complementen.</p>
+
+    <h3>3. Datos que recogemos</h3>
+    <p>Al hacer un pedido nos entregas tu nombre, tu teléfono o WhatsApp, tu correo (si decides dejarlo) y los detalles de la prenda: modelo, talla, color, estampado y notas para la confección. No pedimos datos sensibles.</p>
+
+    <h3>4. Para qué los usamos</h3>
+    <p>Tus datos se usan <strong>únicamente para gestionar la compra</strong> que solicitaste:</p>
+    <ul>
+      <li>Contactarte para validar y confirmar el pedido, las medidas y el precio.</li>
+      <li>Confeccionar la prenda, coordinar el pago y la entrega.</li>
+      <li>Atender cambios, arreglos o garantías de esa compra.</li>
+    </ul>
+    <p>Si pides una <strong>cotización de dotación para tu empresa</strong>, usamos el nombre de la empresa, tu nombre, cargo, teléfono y correo únicamente para preparar y enviarte la cotización y, si la aceptas, gestionar ese pedido.</p>
+    <p>No vendemos ni compartimos tus datos con terceros y no los usamos para publicidad. Se guardan en servicios de Google (hoja de cálculo y correo) con acceso restringido al taller.</p>
+
+    <h3>5. Tus derechos</h3>
+    <p>Como titular de los datos puedes, de forma gratuita:</p>
+    <ul>
+      <li>Conocer, actualizar y corregir tus datos.</li>
+      <li>Pedir prueba de la autorización que nos diste.</li>
+      <li>Saber qué uso les hemos dado.</li>
+      <li>Revocar la autorización y pedir que borremos tus datos, cuando no exista una obligación legal o contractual de conservarlos.</li>
+      <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+    </ul>
+
+    <h3>6. Cómo ejercer tus derechos</h3>
+    <p>Después de registrar tu pedido te contactaremos para validarlo y confirmarlo. Por ese mismo medio puedes enviarnos cualquier consulta o reclamo sobre tus datos. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles, según los plazos de la Ley 1581 de 2012.</p>
+
+    <h3>7. Cuánto tiempo los conservamos</h3>
+    <p>Mientras dure la compra y el tiempo necesario para atender garantías y cumplir obligaciones legales y contables. Después se eliminan.</p>
+
+    <h3>8. Cambios a esta política</h3>
+    <p>Cualquier cambio se publicará en esta página con su nueva fecha de vigencia.</p>
+  </div>
+  <div class="pol-pie"><button type="button" id="polCerrar">Entendido</button></div>
+</dialog>
+
+<script>
+/* Mismo script de Apps Script que usa el catálogo: las cotizaciones llegan a los mismos correos y a la misma hoja */
+const API="https://script.google.com/macros/s/AKfycbz7e8npRP8YPEHgXITbtX5Suzk66WnTLpjL0C3aN6HgnPp-R38jw2FIrDaqz1NHpLst/exec";
+const POLITICA_VERSION="13-dic-2026";
+const $=s=>document.querySelector(s);
+
+const POL=$("#politica");
+document.addEventListener("click",e=>{if(e.target.closest("[data-politica]")){e.preventDefault();POL.showModal();POL.querySelector(".pol-in").scrollTop=0;}});
+$("#polCerrar").addEventListener("click",()=>POL.close());
+POL.addEventListener("click",e=>{if(e.target===POL)POL.close();});
+
+const f=$("#cotizar-form"), btn=$("#cEnviar"), msg=$("#msg");
+const OBLIG=[["#cEmpresa","#eEmpresa","Escribe el nombre de la empresa."],["#cNombre","#eNombre","Escribe el nombre de contacto."],
+  ["#cTelefono","#eTel","Escribe un número de al menos 7 dígitos.",v=>v.replace(/\D/g,"").length>=7],
+  ["#cPrendas","#ePrendas","Cuéntanos qué prendas necesitas."],["#cCantidad","#eCantidad","Escribe una cantidad aproximada."]];
+f.addEventListener("input",e=>{if(e.target.matches("[aria-invalid]")){e.target.removeAttribute("aria-invalid");const s=$("#"+e.target.getAttribute("aria-describedby"));if(s)s.textContent="";}
+  if(e.target.id==="cDatos"){$("#cDatosBox").classList.remove("need");$("#eDatos").textContent="";}});
+
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(btn.disabled) return;
+  msg.textContent=""; msg.className="note";
+  let primero=null;
+  for(const [c,err,texto,ok] of OBLIG){
+    const el=$(c), v=el.value.trim();
+    if(!v||(ok&&!ok(v))){el.setAttribute("aria-invalid","true");$(err).textContent=texto;primero=primero||el;}
+  }
+  if(primero){primero.focus();return;}
+  if(!$("#cDatos").checked){$("#cDatosBox").classList.add("need");$("#eDatos").textContent="Para enviar la solicitud debes autorizar el uso de los datos.";$("#cDatos").focus();return;}
+
+  const v=id=>$(id).value.trim();
+  const d={empresa:v("#cEmpresa"),nit:v("#cNit"),nombre:v("#cNombre"),cargo:v("#cCargo"),telefono:v("#cTelefono"),correo:v("#cCorreo"),
+    prendas:v("#cPrendas"),cantidad:v("#cCantidad"),logo:v("#cLogo"),fecha:v("#cFecha"),notasCliente:v("#cNotas")};
+  // El correo del script muestra las notas; ahí va el resumen completo por si no muestra los campos nuevos
+  const resumen=["COTIZACIÓN EMPRESA",`Empresa: ${d.empresa}${d.nit?` (NIT ${d.nit})`:""}`,`Contacto: ${d.nombre}${d.cargo?`, ${d.cargo}`:""}`,
+    `Prendas: ${d.prendas}`,`Cantidad: ${d.cantidad}`,`Logo: ${d.logo}`,d.fecha?`Fecha deseada: ${d.fecha}`:"",d.notasCliente?`Notas: ${d.notasCliente}`:""].filter(Boolean).join(" · ");
+  const pedido={accion:"pedido",referencia:"COTIZACION-EMPRESA",tipo:"Cotización empresa",talla:"Varias",color:"Por definir",
+    empresa:d.empresa,nit:d.nit,nombre:d.nombre,cargo:d.cargo,telefono:d.telefono,correo:d.correo,prendas:d.prendas,cantidad:d.cantidad,
+    logo:d.logo,fecha:d.fecha,notas:resumen,
+    autorizacionDatos:`Sí, ${new Date().toLocaleString("es-CO",{timeZone:"America/Bogota"})}, política del ${POLITICA_VERSION}`};
+
+  btn.disabled=true; btn.textContent="Enviando…";
+  try{
+    const r=await fetch(API,{method:"POST",body:JSON.stringify(pedido)});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const res=await r.json();
+    if(!res.ok) throw Object.assign(new Error(res.error||"error"),{servidor:true});
+    f.hidden=true; $("#ok").hidden=false;
+    if(res.numero) $("#okNum").textContent=`Gracias. Tu solicitud quedó registrada con el número ${res.numero}.`;
+    $("#ok").focus();
+  }catch(err){
+    msg.textContent=err.servidor?`No se pudo enviar la solicitud: ${err.message}.`:"No se pudo enviar la solicitud. Revisa tu conexión e inténtalo de nuevo; tus datos siguen aquí.";
+    msg.className="note err";
+  }finally{btn.disabled=false;btn.textContent="Enviar solicitud";}
+});
+</script>
+</body>
+</html>
