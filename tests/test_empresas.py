@@ -95,3 +95,15 @@ def test_enlace_desde_inicio(navegador):
     assert pg.locator('footer.foot a[href="empresas"]').count() == 1
     pg.close()
 
+
+
+@pytest.mark.parametrize("pagina", ["empresas.html", "index.html"])
+def test_saludo_navideno_aparece(navegador, pagina):
+    pg = navegador.new_page()
+    pg.route("**/script.google.com/**", lambda r: r.abort())
+    pg.goto((RAIZ / pagina).as_uri() + "?navidad=1")
+    pg.wait_for_selector("#xmas.on", timeout=3000)
+    assert "Feliz Navidad" in pg.inner_text("#xmas")
+    pg.click(".xmas-x")
+    pg.wait_for_selector("#xmas", state="detached", timeout=3000)
+    pg.close()
