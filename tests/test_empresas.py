@@ -91,3 +91,19 @@ def test_enlace_desde_inicio(navegador):
     assert pg.locator('#nav .links a[href="empresas"]').count() == 1
     assert pg.locator('footer.foot a[href="empresas"]').count() == 1
     pg.close()
+
+
+def test_inicio_oculta_referencia_de_cotizacion(navegador):
+    prenda = {"referencia": "CH-001", "nombre": "Chaqueta Real", "categoria": "Chaquetas", "precio": 100000,
+              "materiales": "Drill", "tallas": "S,M", "colores": "Negro:#000000", "estilo": "chamarra",
+              "fotos": "", "disponible": "Bajo pedido", "descripcion": "", "actualizado": "2026-12-01"}
+    cot = dict(prenda, referencia="COTIZACION-EMPRESA", nombre="Cotización de dotación (empresa)",
+               categoria="Empresas", precio=0, tallas="Varias")
+    pg = navegador.new_page()
+    pg.route("**/script.google.com/**", lambda r: r.fulfill(
+        status=200, content_type="application/json", body=json.dumps({"ok": True, "prendas": [prenda, cot]})))
+    pg.goto(INICIO)
+    pg.wait_for_selector("text=Chaqueta Real", timeout=5000)
+    assert pg.locator("#grid").inner_text().count("Cotización de dotación") == 0
+    assert "Empresas" not in pg.locator("#chips").inner_text()
+    pg.close()
